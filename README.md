@@ -28,6 +28,14 @@ Machine failure is to be predicted.
 
 Data can be found in the ‘data/’ folder.
 
+### Dataset Reference
+
+UCI Machine Learning Repository. AI4I 2020 Predictive Maintenance Dataset.
+
+- DOI: 10.24432/C5HS5C
+- Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+- Source: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+
 Model
 
 An XGBoost model is used for this project.
