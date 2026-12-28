@@ -224,3 +224,18 @@ Project name: Cloud ML Capstone
 Use: Machine failure prediction
 
 Model: XGBoost classification.
+
+## Environment and Package Versions
+
+The project uses the following Python and package versions:
+
+| Software | Version |
+|---|---|
+| Python | 3.13.5 |
+| Pandas | 3.1.2 |
+| NumPy | 2.5.5 |
+| Scikit-learn | 1.10.0 |
+| XGBoost | 3.4.1 |
+| Joblib | 1.6.0 |
+
+The package versions are also recorded in `requirements.txt` and `requirements_versions.json`.
