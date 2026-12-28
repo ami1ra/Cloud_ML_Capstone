@@ -1,0 +1,218 @@
+Cloud based machine learning for predictive maintenance
+
+Overview
+
+A machine learning approach has been developed to predict when machines will fail – based on machine data. An XGBoost model has been used along with AWS’ SageMaker Batch Transform service to make predictions ‘in-the-cloud’.
+
+Data
+
+AI4I 2020 Predictive Maintenance Dataset
+
+UCI Machine Learning Repository
+
+Information relating to machines includes:
+
+Machine type
+
+Air temperature
+
+Process temperature
+
+Rotational speed
+
+Torque
+
+Tool wear
+
+Machine failure is to be predicted.
+
+Data can be found in the ‘data/’ folder.
+
+Model
+
+An XGBoost model is used for this project.
+
+Model details
+
+Algorithm XGBoost
+
+Number of estimators 100
+
+Maximum depth 3
+
+Learning rate 0.1
+
+Threshold 0.3
+
+A separate file has been created to hold pre-processing information which is used to process data prior to making predictions.
+
+Project
+
+```text
+Cloud_ML_Capstone/
+│
+├── data/
+│   └── ai4i2020.csv
+│
+├── evidence/
+│
+├── models/
+│   ├── model.pkl
+│   ├── preprocessing.pkl
+│   └── model_config.json
+│
+├── src/
+│   └── inference.py
+│
+├── tests/
+│   └── test_inference.py
+│
+├── 01_data_exploration.ipynb
+├── requirements.txt
+├── requirements_versions.json
+├── .gitignore
+└── README.md
+```
+
+
+Installation
+
+First, clone the project from GitHub:
+
+```bash
+git clone https://github.com/ami1ra/Cloud_ML_Capstone.git
+cd Cloud_ML_Capstone
+```
+
+
+Then install any necessary Python libraries:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+
+Making Predictions
+
+The code to make predictions is contained within ‘src/inference.py’.
+
+Given machine data, this code returns:
+
+Predicted class
+
+Prediction
+
+Model version
+
+Model score
+
+Prediction threshold
+
+For example:
+
+```python
+{
+    "Type": "L",
+    "Air temperature [K]": 298.1,
+    "Process temperature [K]": 308.6,
+    "Rotational speed [rpm]": 1500,
+    "Torque [Nm]": 40.0,
+    "Tool wear [min]": 100
+}
+```
+
+
+Input data is checked and then processed (using the previously saved pre-processing information) to produce a model prediction.
+
+AWS SageMaker
+
+The trained model was deployed via AWS’ SageMaker service to make batch predictions.
+
+Details of the deployment are as follows:
+
+Instance type ml.m5.large
+
+Number of instances 1
+
+Number of input records 1,500
+
+Prediction threshold 0.3
+
+The batch prediction was successfully made.
+
+Project: Cloud ML Capstone
+
+Application: Machine Failure Prediction
+
+Model: XGBoost Classification
+
+Hence, predictions were seen to agree across both environments.
+
+Testing
+
+Unit testing has been conducted using Python’s ‘unittest’ library.
+
+To execute the tests:
+
+```bash
+python -m unittest discover -s tests -p "test_inference.py" -v
+```
+
+
+Tests check for:
+
+Correct data.
+
+Missing data.
+
+Unsupported machine types.
+
+Non-numeric data.
+
+Non-finite numbers.
+
+Incorrectly formatted data.
+
+So far, 6 tests have passed.
+
+Limitations
+
+Predictions are influenced by the data provided regarding machines.
+
+Whilst the model has been trained on data from the AI4I 2020 dataset, it may not work for all actual industrial situations.
+
+Even if a machine is predicted to fail, it does not necessarily follow that it will fail.
+
+As mentioned above, the prediction threshold influences both the identification of machine failures and the generation of false predictions.
+
+Note that this project provides assistance for predicting machine failures and is not meant to replace expert checks of machinery.
+
+Tools
+
+Python
+
+Pandas
+
+NumPy
+
+Scikit-learn
+
+XGBoost
+
+Joblib
+
+AWS SageMaker
+
+Jupyter
+
+GitHub
+
+Repository
+
+https://github.com/ami1ra/Cloud_ML_Capstone
+
+Project name: Cloud ML Capstone
+
+Use: Machine failure prediction
+
+Model: XGBoost classification.
